@@ -22,6 +22,7 @@
       --forest: #2E5A44;
       --sage: #8DA18E;
       --olive: #7A9A3B;
+      --teal: #1F8A9C;
     }
 
     body {
@@ -178,7 +179,7 @@
     }
 
     // =========================================================================
-    // SEASON 3 CONSTANTS, 7-PLAYER ROSTER, 7-WEEK FIXTURES & LEGACY DATA
+    // SEASON 3 CONSTANTS, 8-PLAYER ROSTER, 7-WEEK FIXTURES & LEGACY DATA
     // =========================================================================
 
     const ROSTER = [
@@ -230,7 +231,17 @@
         textColor: "#1A2B3C",
         tag: "WILD CARD",
         gif: "./stove.gif",
-        defaultBio: "Late addition to the Season 3 field off a 6 handicap. Ready to stir up the standings and make a run at the Yellow Jacket."
+        defaultBio: "Season 3 newcomer off a 6 handicap. Known for wrangling big catches and ready to make waves in the standings."
+      },
+      {
+        id: "Bosh",
+        name: "Bosh",
+        hcp: 8,
+        color: "#1F8A9C",
+        textColor: "#FAF8F3",
+        tag: "LATE ENTRY",
+        gif: "./bosh.gif",
+        defaultBio: "Completes the 8-man Season 3 field off an 8 handicap. Never rushes a drink and always ready for a head-to-head battle."
       },
       {
         id: "Easty",
@@ -266,11 +277,12 @@
         badgeColor: "#C85A32",
         pictogram: "wolfcreek",
         isFinal: false,
-        bye: "Dew",
+        bye: "",
         matchups: [
           { p1: "Bill", p2: "Dunk" },
           { p1: "Thorgan", p2: "Stove" },
-          { p1: "Chinlie", p2: "Easty" }
+          { p1: "Chinlie", p2: "Easty" },
+          { p1: "Bosh", p2: "Dew" }
         ]
       },
       {
@@ -284,11 +296,12 @@
         badgeColor: "#4A6B82",
         pictogram: "montvert",
         isFinal: false,
-        bye: "Stove",
+        bye: "",
         matchups: [
           { p1: "Dew", p2: "Dunk" },
           { p1: "Bill", p2: "Easty" },
-          { p1: "Thorgan", p2: "Chinlie" }
+          { p1: "Thorgan", p2: "Chinlie" },
+          { p1: "Bosh", p2: "Stove" }
         ]
       },
       {
@@ -302,11 +315,12 @@
         badgeColor: "#D49B35",
         pictogram: "barnbougle",
         isFinal: false,
-        bye: "Chinlie",
+        bye: "",
         matchups: [
           { p1: "Dew", p2: "Stove" },
           { p1: "Dunk", p2: "Easty" },
-          { p1: "Bill", p2: "Thorgan" }
+          { p1: "Bill", p2: "Thorgan" },
+          { p1: "Bosh", p2: "Chinlie" }
         ]
       },
       {
@@ -320,11 +334,12 @@
         badgeColor: "#2E5A44",
         pictogram: "pinecoast_week",
         isFinal: false,
-        bye: "Bill",
+        bye: "",
         matchups: [
           { p1: "Dew", p2: "Easty" },
           { p1: "Stove", p2: "Chinlie" },
-          { p1: "Dunk", p2: "Thorgan" }
+          { p1: "Dunk", p2: "Thorgan" },
+          { p1: "Bosh", p2: "Bill" }
         ]
       },
       {
@@ -338,11 +353,12 @@
         badgeColor: "#C85A32",
         pictogram: "royalisland",
         isFinal: false,
-        bye: "Dunk",
+        bye: "",
         matchups: [
           { p1: "Dew", p2: "Chinlie" },
           { p1: "Easty", p2: "Thorgan" },
-          { p1: "Stove", p2: "Bill" }
+          { p1: "Stove", p2: "Bill" },
+          { p1: "Bosh", p2: "Dunk" }
         ]
       },
       {
@@ -356,11 +372,12 @@
         badgeColor: "#4A6B82",
         pictogram: "imperiallake",
         isFinal: false,
-        bye: "Easty",
+        bye: "",
         matchups: [
           { p1: "Dew", p2: "Thorgan" },
           { p1: "Chinlie", p2: "Bill" },
-          { p1: "Stove", p2: "Dunk" }
+          { p1: "Stove", p2: "Dunk" },
+          { p1: "Bosh", p2: "Easty" }
         ]
       },
       {
@@ -374,11 +391,12 @@
         badgeColor: "#2E5A44",
         pictogram: "castlepine",
         isFinal: false,
-        bye: "Thorgan",
+        bye: "",
         matchups: [
           { p1: "Dew", p2: "Bill" },
+          { p1: "Easty", p2: "Stove" },
           { p1: "Chinlie", p2: "Dunk" },
-          { p1: "Easty", p2: "Stove" }
+          { p1: "Bosh", p2: "Thorgan" }
         ]
       },
       {
@@ -632,10 +650,8 @@
           return (
             <svg viewBox="0 0 110 44" className="w-24 h-10 shrink-0">
               <path d="M4,42 Q40,30 78,34 L106,42 Z" fill="#7A9A3B" stroke="#1A2B3C" strokeWidth="1.8" />
-              {/* Retro Stone Castle Tower */}
               <path d="M62,34 L62,14 L67,14 L67,18 L71,18 L71,14 L76,14 L76,18 L80,18 L80,14 L85,14 L85,34 Z" fill="#D49B35" stroke="#1A2B3C" strokeWidth="1.8" />
               <rect x="70" y="25" width="7" height="9" rx="3" fill="#1A2B3C" />
-              {/* Pines & Flag */}
               <polygon points="88,36 94,14 100,36" fill="#2E5A44" stroke="#1A2B3C" strokeWidth="1.6" />
               <polygon points="97,38 102,20 107,38" fill="#2E5A44" stroke="#1A2B3C" strokeWidth="1.6" />
               <line x1="42" y1="35" x2="42" y2="21" stroke="#1A2B3C" strokeWidth="1.8" />
@@ -1256,7 +1272,7 @@
         showToast("Poster removed.");
       };
 
-      // Sync Official 7-Player / 7-Week Schedule to Firestore
+      // Sync Official 8-Player / 7-Week Round-Robin Schedule to Firestore
       const handleSyncOfficialSchedule = async () => {
         try {
           setFixtures(DEFAULT_FIXTURES);
@@ -1273,7 +1289,7 @@
               await setDoc(doc(db, "season3_fixtures", item.id), item);
             }
           }
-          showToast("Official 7-player schedule synced!");
+          showToast("Official 8-player schedule synced!");
         } catch (err) {
           console.error(err);
           showToast("Could not sync schedule.", "error");
@@ -1746,87 +1762,69 @@
                   </div>
 
                   {!editingFixture.isFinal && (
-                    <>
-                      <div>
-                        <label className="block text-[10px] font-mono-swiss font-bold uppercase mb-1">
-                          BYE WEEK PLAYER
-                        </label>
-                        <select
-                          value={editingFixture.bye || ""}
-                          onChange={(e) => setEditingFixture({ ...editingFixture, bye: e.target.value })}
-                          className="w-full bg-[#F5F2EB] border-2 border-[#1A2B3C] px-2.5 py-1.5 font-bold text-xs"
+                    <div className="bg-[#F5F2EB] p-3 border-2 border-[#1A2B3C]">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-[10px] font-mono-swiss font-bold uppercase">
+                          HEAD-TO-HEAD MATCHUPS
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setEditingFixture({
+                              ...editingFixture,
+                              matchups: [...(editingFixture.matchups || []), { p1: "Easty", p2: "Bill" }]
+                            })
+                          }
+                          className="bg-[#2E5A44] text-[#FAF8F3] text-[10px] font-bold px-2 py-0.5 border border-[#1A2B3C] cursor-pointer"
                         >
-                          <option value="">None</option>
-                          {ROSTER.map((r) => (
-                            <option key={r.id} value={r.id}>{r.name}</option>
-                          ))}
-                        </select>
+                          + ADD MATCHUP
+                        </button>
                       </div>
 
-                      <div className="bg-[#F5F2EB] p-3 border-2 border-[#1A2B3C]">
-                        <div className="flex items-center justify-between mb-2">
-                          <span className="text-[10px] font-mono-swiss font-bold uppercase">
-                            HEAD-TO-HEAD MATCHUPS
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setEditingFixture({
-                                ...editingFixture,
-                                matchups: [...(editingFixture.matchups || []), { p1: "Easty", p2: "Bill" }]
-                              })
-                            }
-                            className="bg-[#2E5A44] text-[#FAF8F3] text-[10px] font-bold px-2 py-0.5 border border-[#1A2B3C] cursor-pointer"
-                          >
-                            + ADD MATCHUP
-                          </button>
-                        </div>
-
-                        <div className="space-y-2">
-                          {(editingFixture.matchups || []).map((m, idx) => (
-                            <div key={idx} className="flex items-center gap-2">
-                              <select
-                                value={m.p1}
-                                onChange={(e) => {
-                                  const copy = [...editingFixture.matchups];
-                                  copy[idx] = { ...copy[idx], p1: e.target.value };
-                                  setEditingFixture({ ...editingFixture, matchups: copy });
-                                }}
-                                className="flex-1 bg-[#FAF8F3] border border-[#1A2B3C] px-2 py-1 font-bold text-xs"
-                              >
-                                {ROSTER.map((r) => (
-                                  <option key={r.id} value={r.id}>{r.name}</option>
-                                ))}
-                              </select>
-                              <span className="font-mono-swiss text-xs font-bold">vs</span>
-                              <select
-                                value={m.p2}
-                                onChange={(e) => {
-                                  const copy = [...editingFixture.matchups];
-                                  copy[idx] = { ...copy[idx], p2: e.target.value };
-                                  setEditingFixture({ ...editingFixture, matchups: copy });
-                                }}
-                                className="flex-1 bg-[#FAF8F3] border border-[#1A2B3C] px-2 py-1 font-bold text-xs"
-                              >
-                                {ROSTER.map((r) => (
-                                  <option key={r.id} value={r.id}>{r.name}</option>
-                                ))}
-                              </select>
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  const copy = editingFixture.matchups.filter((_, i) => i !== idx);
-                                  setEditingFixture({ ...editingFixture, matchups: copy });
-                                }}
-                                className="bg-[#C85A32] text-[#FAF8F3] text-xs font-bold px-2 py-1 border border-[#1A2B3C] cursor-pointer"
-                              >
-                                ✕
-                              </button>
-                            </div>
-                          ))}
-                        </div>
+                      <div className="space-y-2">
+                        {(editingFixture.matchups || []).map((m, idx) => (
+                          <div key={idx} className="flex items-center gap-2">
+                            <select
+                              value={m.p1}
+                              onChange={(e) => {
+                                const copy = [...editingFixture.matchups];
+                                copy[idx] = { ...copy[idx], p1: e.target.value };
+                                setEditingFixture({ ...editingFixture, matchups: copy });
+                              }}
+                              className="flex-1 bg-[#FAF8F3] border border-[#1A2B3C] px-2 py-1 font-bold text-xs"
+                            >
+                              {ROSTER.map((r) => (
+                                <option key={r.id} value={r.id}>{r.name}</option>
+                              ))}
+                            </select>
+                            <span className="font-mono-swiss text-xs font-bold">vs</span>
+                            <select
+                              value={m.p2}
+                              onChange={(e) => {
+                                const copy = [...editingFixture.matchups];
+                                copy[idx] = { ...copy[idx], p2: e.target.value };
+                                setEditingFixture({ ...editingFixture, matchups: copy });
+                              }}
+                              className="flex-1 bg-[#FAF8F3] border border-[#1A2B3C] px-2 py-1 font-bold text-xs"
+                            >
+                              {ROSTER.map((r) => (
+                                <option key={r.id} value={r.id}>{r.name}</option>
+                              ))}
+                            </select>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const copy = editingFixture.matchups.filter((_, i) => i !== idx);
+                                setEditingFixture({ ...editingFixture, matchups: copy });
+                              }}
+                              className="bg-[#C85A32] text-[#FAF8F3] text-xs font-bold px-2 py-1 border border-[#1A2B3C] cursor-pointer"
+                            >
+                              ✕
+                            </button>
+                          </div>
+                        ))}
                       </div>
-                    </>
+                    </div>
                   )}
 
                   <div className="flex items-center justify-between pt-2 gap-2">
@@ -1864,7 +1862,7 @@
           )}
 
           {/* =================================================================
-              1960s/70s OLYMPIC HEADER & 7-PLAYER ROSTER BADGES
+              1960s/70s OLYMPIC HEADER & 8-PLAYER ROSTER BADGES (4x2 GRID)
           ================================================================== */}
           <header className="text-center mb-6">
             <div className="flex items-center justify-between text-[11px] font-mono-swiss uppercase tracking-wider border-b-2 border-[#1A2B3C] pb-2 mb-4">
@@ -1902,7 +1900,7 @@
               <OlympicHeaderCrest />
             </div>
 
-            {/* 7-Player Centered Flex Roster Grid */}
+            {/* 8-Player Symmetrical 4x2 Roster Grid */}
             <div className="mt-2">
               <div className="flex items-center justify-center gap-3 mb-2.5">
                 <span className="h-[2px] flex-1 bg-[#1A2B3C]"></span>
@@ -1912,11 +1910,11 @@
                 <span className="h-[2px] flex-1 bg-[#1A2B3C]"></span>
               </div>
 
-              <div className="flex flex-wrap justify-center gap-2">
+              <div className="grid grid-cols-4 gap-2 sm:gap-2.5">
                 {ROSTER.map((player) => (
                   <div
                     key={player.id}
-                    className="w-[calc(33.333%-0.4rem)] sm:w-[calc(14.285%-0.45rem)] border-2 border-[#1A2B3C] shadow-[2.5px_2.5px_0px_#1A2B3C] pt-2.5 pb-2 px-1 flex flex-col items-center justify-between"
+                    className="border-2 border-[#1A2B3C] shadow-[2.5px_2.5px_0px_#1A2B3C] pt-2.5 pb-2 px-1 flex flex-col items-center justify-between"
                     style={{ backgroundColor: player.color, color: player.textColor }}
                   >
                     <PhotoDropAvatar
@@ -1925,16 +1923,16 @@
                       fallbackText={player.name.slice(0, 2).toUpperCase()}
                       bgColor="#FAF8F3"
                       textColor="#1A2B3C"
-                      sizeClass="w-20 h-20 sm:w-16 sm:h-16 md:w-[74px] md:h-[74px]"
+                      sizeClass="w-16 h-16 sm:w-20 sm:h-20"
                       onUpload={(file) => handleUploadPlayerPhoto(player.id, file)}
                       hint={`Update ${player.name}'s avatar`}
                     />
 
-                    <div className="text-[11px] font-bold uppercase tracking-wider truncate w-full text-center mt-2">
+                    <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider truncate w-full text-center mt-1.5 sm:mt-2">
                       {player.name}
                     </div>
 
-                    <div className="mt-1 bg-[#FAF8F3] text-[#1A2B3C] border border-[#1A2B3C] px-2.5 py-0.5 font-display text-sm leading-tight">
+                    <div className="mt-1 bg-[#FAF8F3] text-[#1A2B3C] border border-[#1A2B3C] px-2 sm:px-2.5 py-0.5 font-display text-xs sm:text-base leading-tight">
                       {player.hcp}
                     </div>
                   </div>
@@ -2228,7 +2226,7 @@
           )}
 
           {/* =================================================================
-              TAB 2: DEDICATED 7-WEEK FIXTURES TAB
+              TAB 2: DEDICATED 8-PLAYER / 7-WEEK FIXTURES TAB
           ================================================================== */}
           {activeTab === "fixtures" && (
             <div className="space-y-6">
@@ -2329,16 +2327,16 @@
                       SEASON 3 — THE FIXTURES
                     </h3>
                     <span className="text-[11px] font-mono-swiss text-[#D49B35]">
-                      TAP ANY MATCHUP TO LOG SCORE • 7-PLAYER ROUND ROBIN
+                      TAP ANY MATCHUP TO LOG SCORE • 8-PLAYER ROUND ROBIN
                     </span>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <button
                       onClick={handleSyncOfficialSchedule}
                       className="bg-[#2E5A44] text-[#FAF8F3] font-bold text-[11px] uppercase px-2.5 py-1.5 border border-[#FAF8F3] cursor-pointer"
-                      title="Overwrite Firebase fixtures with the official 7-player schedule"
+                      title="Overwrite Firebase fixtures with the official 8-player round-robin schedule"
                     >
-                      SYNC 7-PLAYER SCHEDULE
+                      SYNC 8-PLAYER SCHEDULE
                     </button>
                     <button
                       onClick={() =>
@@ -2355,9 +2353,10 @@
                           isFinal: false,
                           bye: "",
                           matchups: [
-                            { p1: "Easty", p2: "Bill" },
-                            { p1: "Dunk", p2: "Thorgan" },
-                            { p1: "Chinlie", p2: "Dew" }
+                            { p1: "Bill", p2: "Dunk" },
+                            { p1: "Thorgan", p2: "Stove" },
+                            { p1: "Chinlie", p2: "Easty" },
+                            { p1: "Bosh", p2: "Dew" }
                           ]
                         })
                       }
@@ -2401,7 +2400,7 @@
                           </div>
                         </div>
 
-                        <div className="md:col-span-5 flex items-center justify-between md:border-r-2 md:border-[#1A2B3C]/25 md:pr-3">
+                        <div className="md:col-span-4 flex items-center justify-between md:border-r-2 md:border-[#1A2B3C]/25 md:pr-3">
                           <div>
                             <div className="font-display text-lg text-[#2E5A44] leading-tight">
                               {wk.course}
@@ -2413,7 +2412,7 @@
                           <CoursePictogram type={wk.pictogram} />
                         </div>
 
-                        <div className="md:col-span-4 space-y-1.5">
+                        <div className="md:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                           {(wk.matchups || []).map((pair, idx) => {
                             const p1 = Array.isArray(pair) ? pair[0] : pair.p1;
                             const p2 = Array.isArray(pair) ? pair[1] : pair.p2;
@@ -2426,17 +2425,17 @@
                                     ? handleEditMatch(playedMatch)
                                     : handleSelectFixture(wk, p1, p2)
                                 }
-                                className={`w-full flex items-center justify-between px-2.5 py-1.5 text-xs font-bold border border-[#1A2B3C] transition-colors cursor-pointer ${
+                                className={`w-full flex items-center justify-between px-2 py-1.5 text-xs font-bold border border-[#1A2B3C] transition-colors cursor-pointer ${
                                   playedMatch
                                     ? "bg-[#2E5A44] text-[#FAF8F3]"
                                     : "bg-[#F5F2EB] hover:bg-[#D49B35] text-[#1A2B3C]"
                                 }`}
                               >
-                                <span className="w-16 text-left">{p1}</span>
-                                <span className="font-mono-swiss text-[10px] opacity-80">
-                                  {playedMatch ? "✓ DONE" : "vs"}
+                                <span className="truncate text-left">{p1}</span>
+                                <span className="font-mono-swiss text-[10px] opacity-80 px-1 shrink-0">
+                                  {playedMatch ? "✓" : "vs"}
                                 </span>
-                                <span className="w-16 text-right">{p2}</span>
+                                <span className="truncate text-right">{p2}</span>
                               </button>
                             );
                           })}
